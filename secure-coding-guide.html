@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Coding Guide and Developer Checklist - Sanitize</title>
+<meta name="description" content="Practical secure coding guide and checklist covering input validation, SQL parameterization, output encoding, secrets, CSP, and safe errors.">
+<meta name="author" content="Nadeeja">
+<link rel="canonical" href="https://iosecure-code-scanner.site/secure-coding-guide.html">
+
+<!-- OpenGraph Meta Tags -->
+<meta property="og:title" content="Secure Coding Guide and Developer Checklist - Sanitize">
+<meta property="og:description" content="Actionable secure coding rules, vulnerable vs fixed code examples, OWASP Top 10:2025 mapping, and an interactive pre-release developer checklist.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://iosecure-code-scanner.site/secure-coding-guide.html">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+
+<!-- Google Analytics & AdSense -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LWHP912FXJ"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5918284561174414" crossorigin="anonymous"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LWHP912FXJ');
+</script>
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Secure Coding Guide: A Practical Checklist for Web Developers",
+  "description": "Practical secure coding guide and checklist covering input validation, SQL parameterization, output encoding, secrets, CSP, and safe errors.",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "author": {
+    "@type": "Person",
+    "name": "Nadeeja"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Sanitize Secure Code Scanner",
+    "url": "https://iosecure-code-scanner.site/"
+  },
+  "mainEntityOfPage": "https://iosecure-code-scanner.site/secure-coding-guide.html"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#eef1ea;--paper:#fffdf9;--paper2:#f6f3ec;--line:#d9ddce;
+ --ink:#22301f;--muted:#647063;--safe:#2f6f5e;--safe-bg:#e5f0e9;
+ --danger:#a04f37;--danger-bg:#f6e6de;--warn:#96741f;--warn-bg:#f4ecd9;
+ --info:#255d84;--info-bg:#e1edf5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 "Public Sans",system-ui,sans-serif}
+.container{max-width:920px;margin:36px auto;padding:38px 36px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.04)}
+.topbar{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:26px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Fraunces",serif;font-weight:650;font-size:19px}
+.mark{width:32px;height:32px;border-radius:8px;background:var(--safe);color:#fff;display:grid;place-items:center;font-size:16px}
+.nav-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nav-link{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;padding:7px 12px;border-radius:7px}
+.nav-link:hover{background:var(--paper2);color:var(--ink)}
+.back-btn{color:var(--safe);text-decoration:none;font-weight:600;font-size:13.5px;background:var(--safe-bg);padding:7px 14px;border-radius:8px}
+.back-btn:hover{background:#d5e5db}
+h1{font-family:"Fraunces",serif;font-size:32px;line-height:1.2;margin:0 0 12px;color:var(--ink);font-weight:600}
+h2{font-family:"Fraunces",serif;font-size:23px;line-height:1.3;margin:0 0 10px;color:var(--ink);font-weight:560}
+h3{font-family:"Public Sans",sans-serif;font-size:15.5px;margin:18px 0 8px;color:var(--ink)}
+p{color:#3c4a37;margin:0 0 14px}
+ul{margin:8px 0 16px;padding-left:22px;color:#3c4a37}
+li{margin-bottom:6px}
+code{font-family:"IBM Plex Mono",monospace;background:var(--paper2);padding:1px 5px;border-radius:4px;font-size:.9em}
+a{color:var(--safe)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.meta span{background:var(--paper2);border:1px solid var(--line);padding:4px 9px;border-radius:5px}
+.lead{font-size:16.5px;color:#2f3d2b}
+.toc{background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:24px 0 30px}
+.toc-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:10px}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;list-style:none;padding:0;margin:0;font-size:13.5px}
+.toc-grid a{text-decoration:none;font-weight:500}
+.toc-grid a:hover{text-decoration:underline}
+.rule-block{padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:20px}
+.rule-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.rule-id{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;background:var(--ink);color:var(--paper);padding:3px 9px;border-radius:6px}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;font-family:"Public Sans",sans-serif;white-space:nowrap}
+.pill.safe{background:var(--safe-bg);color:var(--safe)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.danger{background:var(--danger-bg);color:var(--danger)}
+.pill.info{background:var(--info-bg);color:var(--info)}
+.code-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.code-box{min-width:0;border-radius:9px;overflow:hidden;border:1px solid var(--line);background:#182218}
+.code-label{padding:6px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-family:"Public Sans",sans-serif}
+.code-box.bad .code-label{background:var(--danger-bg);color:var(--danger);border-bottom:1px solid #e2c3b3}
+.code-box.good .code-label{background:var(--safe-bg);color:var(--safe);border-bottom:1px solid #bfdbcd}
+.code-box pre{margin:0;padding:12px;overflow-x:auto;color:#d8e5d3;font:12px/1.55 "IBM Plex Mono",monospace}
+.code-box pre code{background:none;padding:0;font-size:inherit;color:inherit}
+.tool-note{background:var(--safe-bg);border-left:4px solid var(--safe);padding:11px 14px;border-radius:6px;font-size:13.5px;color:#274438;margin:12px 0 0}
+.table-wrap{overflow-x:auto;margin:16px 0 12px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:580px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:var(--paper2);font-weight:700;color:var(--ink)}
+.checklist-box{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:28px 0 0}
+.chk-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.chk-status{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--safe);font-weight:600}
+.chk-reset{background:none;border:1px solid var(--line);color:var(--muted);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:"Public Sans",sans-serif}
+.chk-reset:hover{background:#fff;color:var(--ink)}
+.chk-bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.chk-fill{height:100%;width:0%;background:var(--safe);transition:width .2s ease}
+.chk-list{display:grid;gap:8px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--ink);cursor:pointer}
+.chk-item input{margin-top:4px;accent-color:var(--safe);width:16px;height:16px;flex-shrink:0;cursor:pointer}
+.chk-item small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.faq{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+details{border:1px solid var(--line);border-radius:8px;padding:12px 15px;margin-bottom:10px;background:var(--paper2)}
+summary{font-weight:600;cursor:pointer;color:var(--ink);font-size:14.5px}
+details p{margin:10px 0 0;font-size:14px}
+.cta-box{margin-top:34px;padding:24px;border-radius:11px;background:var(--safe-bg);border:1px solid #bfdbcd;text-align:center}
+.cta-box h2{font-size:21px;margin-bottom:8px}
+.cta-box p{max-width:58ch;margin:0 auto 16px;font-size:14px}
+.cta-btn{display:inline-block;background:var(--safe);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 20px;border-radius:8px}
+.cta-btn:hover{opacity:.92}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;color:var(--muted)}
+footer a{text-decoration:none;color:var(--safe);font-weight:500}
+footer a:hover{text-decoration:underline}
+@media(max-width:760px){
+ .container{margin:14px;padding:22px 18px}
+ h1{font-size:26px}
+ .toc-grid,.code-grid{grid-template-columns:1fr}
+ .checklist-box{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+ <header class="topbar">
+  <a href="/" class="brand-link"><span class="mark">S</span><span>Sanitize</span></a>
+  <nav class="nav-links" aria-label="Site navigation">
+   <a href="/owasp-top-10-2025-guide.html" class="nav-link">OWASP Top 10</a>
+   <a href="/blog.html" class="nav-link">Security Blog</a>
+   <a href="/" class="back-btn">&larr; Back to Scanner</a>
+  </nav>
+ </header>
+
+ <article>
+  <h1>Secure Coding Guide: A Practical Checklist for Web Developers</h1>
+  <div class="meta">
+   <span>Secure Coding</span>
+   <span>AppSec</span>
+   <span>Updated Dec 2026</span>
+   <span>8 Core Rules</span>
+  </div>
+
+  <p class="lead">Secure coding means writing software that resists misuse before it reaches production. Fixing a bug in your editor takes five minutes. Patching the same flaw after a data leak takes weeks of incident response.</p>
+  <p>Use this guide during daily development and pull request reviews. Each section pairs a common mistake with a direct fix, maps to the active <a href="/owasp-top-10-2025-guide.html">OWASP Top 10:2025</a> standard, and ends in an interactive checklist you can tick off locally in your browser.</p>
+
+  <nav class="toc" aria-label="Table of contents">
+   <div class="toc-title">Jump to section</div>
+   <ul class="toc-grid">
+    <li><a href="#rule-1">1. Input Validation &amp; Type Limits</a></li>
+    <li><a href="#rule-6">6. Security Headers &amp; CORS</a></li>
+    <li><a href="#rule-2">2. Parameterized SQL Queries</a></li>
+    <li><a href="#rule-7">7. Commands, Files &amp; Deserialization</a></li>
+    <li><a href="#rule-3">3. Output Encoding &amp; Safe DOM</a></li>
+    <li><a href="#rule-8">8. Fail-Closed Errors &amp; Safe Logging</a></li>
+    <li><a href="#rule-4">4. Auth, Sessions &amp; Access Control</a></li>
+    <li><a href="#owasp-map">OWASP Top 10:2025 Mapping Table</a></li>
+    <li><a href="#rule-5">5. Secrets &amp; Cryptography</a></li>
+    <li><a href="#checklist">Interactive Pre-Release Checklist</a></li>
+   </ul>
+  </nav>
+
+  <!-- Rule 1 -->
+  <section id="rule-1" class="rule-block">
+   <div class="rule-head">
+    <span class="rule-id">RULE 01</span>
+    <span class="pill info">Input Defense</span>
+   </div>
+   <h2>Validate Input on the Server Using Allowlists</h2>
+   <p>Treat every request body, query string, header, and cookie as untrusted data. Client-side HTML attributes like <code>required</code> or <code>maxlength</code> help user experience, yet anyone can bypass them with <code>curl</code> or a proxy. Check types, allowed values, and maximum lengths on your server before running any logic.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Unsafe (Accepts Raw Payload)</div>
+     <pre><code>app.post('/api/profile', async (req, res) => {
+  // Mass assignment risk: user could send role: "admin"
+  await db.users.update(req.user.id, req.body);
+  res.json({ ok: true });
+});</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Safe (Strict Allowlist &amp; Bounds)</div>
+     <pre><code>app.post('/api/profile', requireAuth, async (req, res) => {
+  const { displayName, age } = req.body;
+  if (typeof displayName !== 'string' || displayName.length > 60) {
+    return res.status(400).json({ error: 'Invalid displayName' });
+  }
+  if (!Number.isInteger(age) || age < 13 || age > 120) {
+    return res.status(400).json({ error: 'Invalid age' });
+  }
+  await db.users.update(req.user.id, { displayName: displayName.trim(), age });
+  res.json({ ok: true });
+});</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Pick explicit fields when updating records. Never pass raw <code>req.body</code> straight into an ORM query.</li>
+    <li>Prefer allowlists (expected formats, enum sets, exact characters) over blocklists that attackers bypass with encoding.</li>
+    <li>Enforce request body size limits in your web server or API middleware to stop oversized payload abuse.</li>
+   </ul>
+  </section>
+
+  <!-- Rule 2 -->
+  <section id="rule-2" class="rule-block">
+   <div class="rule-head">
+    <span class="rule-id">RULE 02</span>
+    <span class="pill danger">A05:2025 Injection</span>
+   </div>
+   <h2>Use Parameterized Queries Instead of String Concatenation</h2>
+   <p>Escaping quotation marks breaks as soon as a query hits an unquoted number, a table name, or unusual character encoding. Parameterized queries (prepared statements) solve SQL injection by separating the query template from the values supplied by users. The database compiles the command first and treats parameters strictly as data.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Unsafe (Python String Format)</div>
+     <pre><code>query = f"SELECT id, email FROM users WHERE id = {user_id}"
+cursor.execute(query)
+row = cursor.fetchone()</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Safe (Bound Parameter)</div>
+     <pre><code>cursor.execute(
+    "SELECT id, email FROM users WHERE id = ?",
+    (int(user_id),)
+)
+row = cursor.fetchone()</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Use <code>$1</code> placeholders in Node.js <code>pg</code>, <code>?</code> in <code>mysql2</code>/<code>sqlite3</code>, and PDO prepared statements in PHP.</li>
+    <li>If you must sort dynamically by a column name, map user input through a fixed allowlist dictionary before building the SQL clause.</li>
+    <li>Connect your application database user with minimal privileges. Avoid running web queries with <code>root</code> or admin roles.</li>
+   </ul>
+  </section>
+
+  <!-- Rule 3 -->
+  <section id="rule-3" class="rule-block">
+   <div class="rule-head">
+    <span class="rule-id">RULE 03</span>
+    <span class="pill danger">XSS Prevention</span>
+   </div>
+   <h2>Encode Output by Context and Avoid Unsafe DOM Sinks</h2>
+   <p>Cross-Site Scripting (XSS) happens when untrusted text lands inside HTML, an attribute, a URL, or a JavaScript block without matching encoding. Writing a plain string with <code>innerHTML</code> turns user input into live markup. Safe DOM APIs and URL protocol checks stop script execution cleanly.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Unsafe (innerHTML + Open Link)</div>
+     <pre><code>cardTitle.innerHTML = user.name;
+// Accepts javascript:alert(1)
+profileLink.href = user.website;</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Safe (textContent + URL Check)</div>
+     <pre><code>cardTitle.textContent = user.name;
+try {
+  const parsed = new URL(user.website);
+  if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+    profileLink.href = parsed.href;
+  }
+} catch {
+  profileLink.removeAttribute('href');
+}</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Default to <code>textContent</code> in browser JavaScript and auto-escaping templates in React, Vue, or Jinja.</li>
+    <li>When you genuinely need to render user-supplied HTML markup, pass it through a maintained sanitizer such as DOMPurify first.</li>
+    <li>Match escaping to the exact sink: HTML body, quoted HTML attribute, URL query parameter, and JavaScript string each need different encoding rules.</li>
+   </ul>
+   <div class="tool-note">Compare HTML, attribute, URL, and JavaScript output contexts side by side in the <a href="/">Sanitize Context Playground</a>.</div>
+  </section>
+
+  <!-- Rule 4 -->
+  <section id="rule-4" class="rule-block">
+   <div class="rule-head">
+    <span class="rule-id">RULE 04</span>
+    <span class="pill warn">A01 &amp; A07:2025</span>
+   </div>
+   <h2>Verify Ownership, Hash Passwords Properly, and Lock Cookies</h2>
+   <p>Authentication proves who is logged in. Authorization proves what that user can touch. Many API breaches happen when a logged-in user swaps an order ID in a URL and reads another customer's invoice. Always filter database lookups by the authenticated user ID and protect session tokens with modern cookie flags.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Unsafe (Weak Hash + Bare Cookie)</div>
+     <pre><code>const doc = await db.docs.findById(req.params.id);
+const token = jwt.verify(raw, key, {
+  algorithms: ['none', 'HS256']
+});
+res.cookie('sid', sessionId);</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Safe (Scoped Query + Strict Flags)</div>
+     <pre><code>const doc = await db.docs.findOne({
+  _id: req.params.id,
+  ownerId: req.user.id
+});
+const token = jwt.verify(raw, key, { algorithms: ['HS256'] });
+res.cookie('sid', sessionId, {
+  httpOnly: true, secure: true, sameSite: 'lax'
+});</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Hash passwords with Argon2id, bcrypt, or scrypt using unique salts. Never store plaintext passwords or raw SHA-256 digests.</li>
+    <li>Add rate limiting on login, signup, password reset, and OTP verification endpoints.</li>
+    <li>Rotate session IDs immediately after login and enforce multi-factor authentication on admin accounts.</li>
+   </ul>
+  </section>
+
+  <!-- Rule 5 -->
+  <section id="rule-5" class="rule-block">
+   <div class="rule-head">
+    <span class="rule-id">RULE 05</span>
+    <span class="pill danger">A04:2025 Crypto</span>
+   </div>
+   <h2>Keep Secrets Out of Source Code and Enforce TLS Checks</h2>
+   <p>Once an API token or private key enters a Git commit, treat it as compromised. Automated bots scan public commits within seconds, and secrets also leak inside build artifacts, frontend bundles, and screenshots. Load credentials from environment variables or a secret manager, and keep TLS verification turned on in every HTTP client.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Unsafe (Hardcoded Key + No TLS Verify)</div>
+     <pre><code>const apiKey = 'DEMO_SECRET_REPLACE_ME_9981';
+const agent = new https.Agent({
+  rejectUnauthorized: false // Exposes to MITM
+});
+fetch('https://api.example.com/data', { agent });</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Safe (Env Variable + Verified TLS)</div>
+     <pre><code>const apiKey = process.env.SERVICE_API_KEY;
+if (!apiKey) throw new Error('Missing SERVICE_API_KEY');
+// Default HTTPS agent verifies server certificates
+fetch('https://api.example.com/data', {
+  headers: { Authorization: `Bearer ${apiKey}` }
+});</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Add <code>.env</code>, <code>*.pem</code>, and <code>*.key</code> to <code>.gitignore</code> before your first commit.</li>
+    <li>Never ship backend secrets inside client-side JavaScript or mobile app binaries.</li>
+    <li>Drop MD5, SHA-1, RC4, and deprecated <code>crypto.createCipher</code> calls in favor of AES-256-GCM or ChaCha20-Poly1305.</li>
+   </ul>
+   <div class="tool-note">Run a local check for hardcoded keys, weak hashes, and disabled TLS flags in the <a href="/">Sanitize Code Scanner</a>.</div>
+  </section>
+
+  <!-- Rule 6 -->
+  <section id="rule-6" class="rule-block">
+   <div class="rule-head">
+    <span class="rule-id">RULE 06</span>
+    <span class="pill warn">A02:2025 Config</span>
+   </div>
+   <h2>Deploy Strict Security Headers and Explicit CORS Origins</h2>
+   <p>HTTP security headers give browsers a second line of defense when application code slips. A tight Content-Security-Policy (CSP) restricts where scripts can load, while <code>frame-ancestors 'none'</code> stops clickjacking. On APIs, replace wildcard CORS headers with an explicit origin allowlist.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Unsafe (Wildcard Origin + No CSP)</div>
+     <pre><code>res.setHeader('Access-Control-Allow-Origin', '*');
+res.setHeader('Access-Control-Allow-Credentials', 'true');
+// Missing CSP and MIME-sniffing protection</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Safe (Origin Allowlist + Hardened Headers)</div>
+     <pre><code>const ALLOWED = new Set(['https://app.example.com']);
+if (ALLOWED.has(req.headers.origin)) {
+  res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
+  res.setHeader('Vary', 'Origin');
+}
+res.setHeader(
+  'Content-Security-Policy',
+  "default-src 'self'; object-src 'none'; frame-ancestors 'none';"
+);
+res.setHeader('X-Content-Type-Options', 'nosniff');</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Set <code>Strict-Transport-Security</code> (HSTS) once HTTPS works cleanly across your domain.</li>
+    <li>Disable <code>X-Powered-By</code> headers, directory listings, and verbose debug pages in production.</li>
+    <li>Add Subresource Integrity (SRI) hashes when loading third-party scripts from external CDNs.</li>
+   </ul>
+   <div class="tool-note">Generate a Level 3 header locally using the <a href="/">Sanitize CSP Builder</a>.</div>
+  </section>
+
+  <!-- Rule 7 -->
+  <section id="rule-7" class="rule-block">
+   <div class="rule-head">
+    <span class="rule-id">RULE 07</span>
+    <span class="pill danger">A03 &amp; A08:2025</span>
+   </div>
+   <h2>Avoid Shells, Unsafe Deserialization, and Raw File Paths</h2>
+   <p>Shell wrappers interpret characters like <code>;</code>, <code>|</code>, and <code>$(...)</code> inside user arguments. Binary deserializers such as Python <code>pickle</code> or PHP <code>unserialize</code> run arbitrary code when loading crafted bytes. Keep file reads locked to a base directory and pass process arguments as arrays without invoking a command shell.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Unsafe (Shell Interpolation)</div>
+     <pre><code>const { exec } = require('child_process');
+// Input "report.txt; id" executes extra command
+exec(`wc -l /var/data/${req.query.file}`, cb);</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Safe (execFile + Path Check)</div>
+     <pre><code>const path = require('path');
+const { execFile } = require('child_process');
+const base = '/var/data';
+const target = path.resolve(base, String(req.query.file || ''));
+if (!target.startsWith(base + path.sep)) {
+  return res.status(400).json({ error: 'Invalid path' });
+}
+execFile('wc', ['-l', target], cb);</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>In Python, call <code>subprocess.run([cmd, arg], shell=False)</code> and <code>yaml.safe_load()</code> instead of <code>yaml.load()</code>.</li>
+    <li>Exchange structured user data with JSON and strict schema checks rather than native binary serialization.</li>
+    <li>Commit dependency lockfiles (<code>package-lock.json</code>, <code>poetry.lock</code>) and run clean installs in CI to guard your supply chain.</li>
+   </ul>
+  </section>
+
+  <!-- Rule 8 -->
+  <section id="rule-8" class="rule-block">
+   <div class="rule-head">
+    <span class="rule-id">RULE 08</span>
+    <span class="pill info">A09 &amp; A10:2025</span>
+   </div>
+   <h2>Fail Closed on Errors and Write Clean Structured Logs</h2>
+   <p><strong>OWASP Top 10:2025</strong> added <em>Mishandling of Exceptional Conditions</em> (A10) because bugs often hide inside <code>catch</code> blocks. If an authorization check throws an error, deny the request and log the failure internally. Return simple error messages to callers and strip newline characters from logged strings so attackers cannot forge fake log entries.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Unsafe (Fail-Open + Raw Log)</div>
+     <pre><code>try {
+  ok = verifyRole(req.user, 'admin');
+} catch (err) {
+  console.log('Check error for ' + req.body.user);
+  ok = true; // Grants access when check breaks
+}</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Safe (Fail-Closed + JSON Log)</div>
+     <pre><code>let ok = false;
+try {
+  ok = verifyRole(req.user, 'admin');
+} catch (err) {
+  const user = String(req.body.user || '').replace(/[\r\n]/g, '\\n');
+  logger.error({ event: 'role_check_failed', user, msg: err.message });
+  return res.status(500).json({ error: 'Unable to verify access' });
+}
+if (!ok) return res.status(403).json({ error: 'Forbidden' });</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Log failed logins, permission denials, password changes, and unusual 403/404 bursts so alerts catch attacks early.</li>
+    <li>Keep raw passwords, session cookies, credit card digits, and Bearer tokens out of log streams.</li>
+    <li>Roll back database transactions when any step inside a multi-write operation fails.</li>
+   </ul>
+  </section>
+
+  <!-- Mapping Table -->
+  <section id="owasp-map" class="rule-block">
+   <h2>Quick Mapping to OWASP Top 10:2025</h2>
+   <p>Use this table during code reviews to trace each secure coding habit back to the corresponding risk category in the <a href="/owasp-top-10-2025-guide.html">OWASP Top 10:2025 guide</a>.</p>
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>Secure Coding Area</th>
+       <th>PR Red Flag</th>
+       <th>Primary Fix</th>
+       <th>OWASP 2025 Link</th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr><td><strong>Input &amp; Business Logic</strong></td><td>Raw <code>req.body</code> spread, client-sent prices</td><td>Strict allowlist, server-computed totals</td><td><a href="/owasp-top-10-2025-guide.html#a06">A06:2025</a></td></tr>
+      <tr><td><strong>SQL &amp; DOM Output</strong></td><td>String-built SQL, unescaped <code>innerHTML</code></td><td>Bound params, <code>textContent</code>, DOMPurify</td><td><a href="/owasp-top-10-2025-guide.html#a05">A05:2025</a></td></tr>
+      <tr><td><strong>Auth &amp; Authorization</strong></td><td>ID lookup without <code>ownerId</code>, JWT <code>none</code></td><td>Scoped queries, Argon2id/bcrypt, cookie flags</td><td><a href="/owasp-top-10-2025-guide.html#a01">A01</a> &middot; <a href="/owasp-top-10-2025-guide.html#a07">A07</a></td></tr>
+      <tr><td><strong>Secrets &amp; Crypto</strong></td><td>Hardcoded keys, MD5/SHA-1, <code>verify=False</code></td><td>Env secrets, AES-GCM, strict TLS checks</td><td><a href="/owasp-top-10-2025-guide.html#a04">A04:2025</a></td></tr>
+      <tr><td><strong>Headers &amp; Config</strong></td><td>Wildcard CORS with creds, missing CSP</td><td>Origin allowlist, CSP Level 3, <code>nosniff</code></td><td><a href="/owasp-top-10-2025-guide.html#a02">A02:2025</a></td></tr>
+      <tr><td><strong>Supply Chain &amp; Objects</strong></td><td><code>pickle.loads</code>, shell commands, unpinned CDN</td><td>JSON, <code>execFile</code>, lockfiles, SRI hashes</td><td><a href="/owasp-top-10-2025-guide.html#a03">A03</a> &middot; <a href="/owasp-top-10-2025-guide.html#a08">A08</a></td></tr>
+      <tr><td><strong>Errors &amp; Logging</strong></td><td>Stack traces in response, fail-open <code>catch</code></td><td>Fail closed, structured redacted logs</td><td><a href="/owasp-top-10-2025-guide.html#a09">A09</a> &middot; <a href="/owasp-top-10-2025-guide.html#a10">A10</a></td></tr>
+     </tbody>
+    </table>
+   </div>
+  </section>
+
+  <!-- Interactive Checklist -->
+  <section id="checklist" class="rule-block">
+   <h2>Interactive Pre-Release Secure Coding Checklist</h2>
+   <p>Tick off each item before merging a pull request or deploying to production. Your progress stays strictly inside your browser's local storage.</p>
+   <div class="checklist-box">
+    <div class="chk-top">
+     <span class="chk-status" id="chk-status">0 / 12 completed</span>
+     <button type="button" class="chk-reset" id="chk-reset">Reset checklist</button>
+    </div>
+    <div class="chk-bar"><div class="chk-fill" id="chk-fill"></div></div>
+    <div class="chk-list">
+     <label class="chk-item"><input type="checkbox" id="sc1"><span>Every API endpoint validates types, lengths, and allowed fields on the server.<small>No raw request objects passed directly into database updates.</small></span></label>
+     <label class="chk-item"><input type="checkbox" id="sc2"><span>All database queries use parameterized statements or safe ORM bindings.<small>Zero string concatenation with user input.</small></span></label>
+     <label class="chk-item"><input type="checkbox" id="sc3"><span>DOM output uses <code>textContent</code>, framework escaping, or DOMPurify.<small>Untrusted URLs verified to allow only http/https.</small></span></label>
+     <label class="chk-item"><input type="checkbox" id="sc4"><span>Every non-public route enforces authentication and record ownership checks.<small>Prices, roles, and discounts calculated strictly server-side.</small></span></label>
+     <label class="chk-item"><input type="checkbox" id="sc5"><span>Passwords use Argon2id, bcrypt, or scrypt with rate limiting on auth routes.<small>JWT verification restricts algorithms explicitly.</small></span></label>
+     <label class="chk-item"><input type="checkbox" id="sc6"><span>Session cookies set <code>HttpOnly</code>, <code>Secure</code>, and <code>SameSite</code>.<small>Session IDs regenerate after successful sign-in.</small></span></label>
+     <label class="chk-item"><input type="checkbox" id="sc7"><span>No API keys, passwords, or private keys exist inside Git history or frontend code.<small>Secrets loaded from env variables or a secret manager.</small></span></label>
+     <label class="chk-item"><input type="checkbox" id="sc8"><span>HTTPS/TLS certificate verification remains enabled in every HTTP client.<small>Zero <code>rejectUnauthorized: false</code> or <code>verify=False</code> flags.</small></span></label>
+     <label class="chk-item"><input type="checkbox" id="sc9"><span>Production responses send a strict CSP, <code>X-Content-Type-Options: nosniff</code>, and explicit CORS.<small>Debug routes and verbose error pages turned off.</small></span></label>
+     <label class="chk-item"><input type="checkbox" id="sc10"><span>System commands bypass the shell and file paths stay inside an allowed base directory.<small>No <code>pickle</code>, <code>unserialize</code>, or <code>eval</code> on untrusted data.</small></span></label>
+     <label class="chk-item"><input type="checkbox" id="sc11"><span>Dependency lockfiles committed and third-party CDN scripts include SRI hashes.<small>Outdated packages checked for known CVEs.</small></span></label>
+     <label class="chk-item"><input type="checkbox" id="sc12"><span>Exception blocks fail closed, redact sensitive values, and strip newlines in logs.<small>Users receive generic error messages with no stack traces.</small></span></label>
+    </div>
+   </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+   <h2>Frequently Asked Questions</h2>
+   <details>
+    <summary>What is the difference between input validation and output encoding?</summary>
+    <p>Input validation checks whether incoming data matches your expected type, format, and bounds before processing. Output encoding escapes special characters right before inserting data into HTML, SQL, URLs, or scripts so the browser or database treats it strictly as data. Secure apps apply both.</p>
+   </details>
+   <details>
+    <summary>Is a WAF enough to replace secure coding?</summary>
+    <p>No. A Web Application Firewall blocks known attack signatures at the edge, yet it cannot fix flawed access control, weak password hashing, or missing business-logic checks inside your API. Fix vulnerabilities directly in code and treat a WAF as an extra layer.</p>
+   </details>
+   <details>
+    <summary>How do I start secure coding on an existing codebase?</summary>
+    <p>Prioritize high-risk entry points first: authentication routes, file uploads, database queries, and admin actions. Run a static code scan to spot hardcoded secrets and injection sinks, fix those items using the checklist above, and add automated checks to future pull requests.</p>
+   </details>
+   <details>
+    <summary>Can I scan proprietary snippets without uploading them?</summary>
+    <p>Yes. The Sanitize scanner on this site runs entirely in your browser using client-side JavaScript Web Workers. Code you paste or open never leaves your device.</p>
+   </details>
+  </section>
+
+  <div class="cta-box">
+   <h2>Check your code against these rules right now</h2>
+   <p>Paste JavaScript, Python, PHP, or Java snippets into Sanitize to detect injection sinks, weak cryptography, unsafe deserialization, and exposed secrets 100% locally.</p>
+   <a href="/" class="cta-btn">Open Sanitize Code Scanner &rarr;</a>
+  </div>
+ </article>
+
+ <footer>
+  &copy; 2026 Sanitize Secure Code Scanner. &middot;
+  <a href="/">Code Scanner</a> &middot;
+  <a href="/owasp-top-10-2025-guide.html">OWASP Top 10:2025</a> &middot;
+  <a href="/blog.html">Security Blog</a> &middot;
+  <a href="/privacy.html">Privacy Policy</a>
+ </footer>
+</div>
+
+<script>
+(function(){
+  const KEY = 'sanitize_sc_checklist_v1';
+  const boxes = Array.from(document.querySelectorAll('.chk-item input[type="checkbox"]'));
+  const status = document.getElementById('chk-status');
+  const fill = document.getElementById('chk-fill');
+  const resetBtn = document.getElementById('chk-reset');
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function render(){
+    const done = boxes.filter(b => b.checked).length;
+    const total = boxes.length;
+    status.textContent = done + ' / ' + total + ' completed';
+    fill.style.width = total ? Math.round((done / total) * 100) + '%' : '0%';
+  }
+  boxes.forEach(b => {
+    b.checked = Boolean(saved[b.id]);
+    b.addEventListener('change', () => {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      render();
+    });
+  });
+  resetBtn.addEventListener('click', () => {
+    boxes.forEach(b => { b.checked = false; });
+    saved = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    render();
+  });
+  render();
+})();
+</script>
+
+</body>
+</html>
