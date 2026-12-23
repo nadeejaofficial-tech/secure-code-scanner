@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Web Application Security Project: OWASP Top 10:2025</title>
+<meta name="description" content="Guide to the Open Web Application Security Project (OWASP Top 10:2025) list with 2021 changes, vulnerable and fixed code examples, and defense steps.">
+<meta name="author" content="Nadeeja">
+<link rel="canonical" href="https://iosecure-code-scanner.site/owasp-top-10-2025-guide.html">
+
+<!-- OpenGraph Meta Tags -->
+<meta property="og:title" content="Open Web Application Security Project: OWASP Top 10:2025">
+<meta property="og:description" content="Learn all 10 categories in the OWASP Top 10:2025 list with 2021 ranking changes, vulnerable vs fixed code examples, and practical defenses.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://iosecure-code-scanner.site/owasp-top-10-2025-guide.html">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+
+<!-- Google Analytics & AdSense -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LWHP912FXJ"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5918284561174414" crossorigin="anonymous"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LWHP912FXJ');
+</script>
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Open Web Application Security Project: OWASP Top 10:2025 Guide",
+  "description": "Guide to the Open Web Application Security Project (OWASP Top 10:2025) list with 2021 changes, vulnerable and fixed code examples, and defense steps.",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "author": {
+    "@type": "Person",
+    "name": "Nadeeja"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Sanitize Secure Code Scanner",
+    "url": "https://iosecure-code-scanner.site/"
+  },
+  "mainEntityOfPage": "https://iosecure-code-scanner.site/owasp-top-10-2025-guide.html"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#eef1ea;--paper:#fffdf9;--paper2:#f6f3ec;--line:#d9ddce;
+ --ink:#22301f;--muted:#647063;--safe:#2f6f5e;--safe-bg:#e5f0e9;
+ --danger:#a04f37;--danger-bg:#f6e6de;--warn:#96741f;--warn-bg:#f4ecd9;
+ --info:#255d84;--info-bg:#e1edf5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 "Public Sans",system-ui,sans-serif}
+.container{max-width:920px;margin:36px auto;padding:38px 36px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.04)}
+.topbar{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:26px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Fraunces",serif;font-weight:650;font-size:19px}
+.mark{width:32px;height:32px;border-radius:8px;background:var(--safe);color:#fff;display:grid;place-items:center;font-size:16px}
+.nav-links{display:flex;gap:10px;flex-wrap:wrap}
+.nav-link{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;padding:7px 12px;border-radius:7px}
+.nav-link:hover{background:var(--paper2);color:var(--ink)}
+.back-btn{color:var(--safe);text-decoration:none;font-weight:600;font-size:13.5px;background:var(--safe-bg);padding:7px 14px;border-radius:8px}
+.back-btn:hover{background:#d5e5db}
+h1{font-family:"Fraunces",serif;font-size:32px;line-height:1.2;margin:0 0 12px;color:var(--ink);font-weight:600}
+h2{font-family:"Fraunces",serif;font-size:23px;line-height:1.3;margin:0 0 10px;color:var(--ink);font-weight:560}
+h3{font-family:"Public Sans",sans-serif;font-size:15.5px;margin:18px 0 8px;color:var(--ink)}
+p{color:#3c4a37;margin:0 0 14px}
+ul{margin:8px 0 16px;padding-left:22px;color:#3c4a37}
+li{margin-bottom:6px}
+code{font-family:"IBM Plex Mono",monospace;background:var(--paper2);padding:1px 5px;border-radius:4px;font-size:.9em}
+a{color:var(--safe)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.meta span{background:var(--paper2);border:1px solid var(--line);padding:4px 9px;border-radius:5px}
+.lead{font-size:16.5px;color:#2f3d2b}
+.toc{background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:24px 0 30px}
+.toc-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:10px}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;list-style:none;padding:0;margin:0;font-size:13.5px}
+.toc-grid a{text-decoration:none;font-weight:500}
+.toc-grid a:hover{text-decoration:underline}
+.table-wrap{overflow-x:auto;margin:16px 0 34px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:var(--paper2);font-weight:700;color:var(--ink)}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;font-family:"Public Sans",sans-serif;white-space:nowrap}
+.pill.same{background:var(--safe-bg);color:var(--safe)}
+.pill.moved{background:var(--warn-bg);color:var(--warn)}
+.pill.new{background:var(--danger-bg);color:var(--danger)}
+.pill.expanded{background:var(--info-bg);color:var(--info)}
+.cat-block{padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:20px}
+.cat-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.cat-id{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;background:var(--ink);color:var(--paper);padding:3px 9px;border-radius:6px}
+.code-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.code-box{min-width:0;border-radius:9px;overflow:hidden;border:1px solid var(--line);background:#182218}
+.code-label{padding:6px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-family:"Public Sans",sans-serif}
+.code-box.bad .code-label{background:var(--danger-bg);color:var(--danger);border-bottom:1px solid #e2c3b3}
+.code-box.good .code-label{background:var(--safe-bg);color:var(--safe);border-bottom:1px solid #bfdbcd}
+.code-box pre{margin:0;padding:12px;overflow-x:auto;color:#d8e5d3;font:12px/1.55 "IBM Plex Mono",monospace}
+.code-box pre code{background:none;padding:0;font-size:inherit;color:inherit}
+.tool-note{background:var(--safe-bg);border-left:4px solid var(--safe);padding:11px 14px;border-radius:6px;font-size:13.5px;color:#274438;margin:12px 0 0}
+.faq{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+details{border:1px solid var(--line);border-radius:8px;padding:12px 15px;margin-bottom:10px;background:var(--paper2)}
+summary{font-weight:600;cursor:pointer;color:var(--ink);font-size:14.5px}
+details p{margin:10px 0 0;font-size:14px}
+.cta-box{margin-top:34px;padding:24px;border-radius:11px;background:var(--safe-bg);border:1px solid #bfdbcd;text-align:center}
+.cta-box h2{font-size:21px;margin-bottom:8px}
+.cta-box p{max-width:58ch;margin:0 auto 16px;font-size:14px}
+.cta-btn{display:inline-block;background:var(--safe);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 20px;border-radius:8px}
+.cta-btn:hover{opacity:.92}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;color:var(--muted)}
+footer a{text-decoration:none;color:var(--safe);font-weight:500}
+footer a:hover{text-decoration:underline}
+@media(max-width:760px){
+ .container{margin:14px;padding:22px 18px}
+ h1{font-size:26px}
+ .toc-grid,.code-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+ <header class="topbar">
+  <a href="/" class="brand-link"><span class="mark">S</span><span>Sanitize</span></a>
+  <nav class="nav-links" aria-label="Site navigation">
+   <a href="/blog.html" class="nav-link">Security Blog</a>
+   <a href="/" class="back-btn">&larr; Back to Scanner</a>
+  </nav>
+ </header>
+
+ <article>
+  <h1>Open Web Application Security Project (OWASP Top 10:2025) Guide</h1>
+  <div class="meta">
+   <span>OWASP Top 10</span>
+   <span>AppSec</span>
+   <span>Updated Dec 2026</span>
+   <span>10 Categories</span>
+  </div>
+
+  <p class="lead">The Open Web Application Security Project maintains the OWASP Top 10, a standard awareness list of the most serious web application security risks. Originally released in November 2025 and finalized in January 2026, <strong>OWASP Top 10:2025</strong> is the active edition replacing the 2021 list.</p>
+  <p>Whether you call it the OWASP Top 10, OWASP top10, or simply the OWASP ten list, every developer, code reviewer, and security student needs to know how these failures look in real code. Below you will find all ten categories, what shifted since 2021, vulnerable versus fixed code snippets, and practical steps you can apply right away.</p>
+
+  <nav class="toc" aria-label="Table of contents">
+   <div class="toc-title">Jump to section</div>
+   <ul class="toc-grid">
+    <li><a href="#changes-table">2025 vs 2021 Comparison Table</a></li>
+    <li><a href="#a06">A06:2025 Insecure Design</a></li>
+    <li><a href="#a01">A01:2025 Broken Access Control</a></li>
+    <li><a href="#a07">A07:2025 Authentication Failures</a></li>
+    <li><a href="#a02">A02:2025 Security Misconfiguration</a></li>
+    <li><a href="#a08">A08:2025 Software or Data Integrity Failures</a></li>
+    <li><a href="#a03">A03:2025 Software Supply Chain Failures</a></li>
+    <li><a href="#a09">A09:2025 Security Logging &amp; Alerting Failures</a></li>
+    <li><a href="#a04">A04:2025 Cryptographic Failures</a></li>
+    <li><a href="#a10">A10:2025 Mishandling of Exceptional Conditions</a></li>
+    <li><a href="#a05">A05:2025 Injection</a></li>
+    <li><a href="#faq">Frequently Asked Questions</a></li>
+   </ul>
+  </nav>
+
+  <section id="changes-table">
+   <h2>OWASP Top 10:2025 vs 2021 Ranking Changes</h2>
+   <p>Several long-standing risks shifted position in the 2025 update. Security Misconfiguration jumped from fifth to second, Server-Side Request Forgery (SSRF) merged into Broken Access Control, and Mishandling of Exceptional Conditions joined the list at number ten.</p>
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>2025 Rank</th>
+       <th>Category</th>
+       <th>2021 Rank</th>
+       <th>Change</th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr><td><strong>A01:2025</strong></td><td>Broken Access Control (now includes SSRF)</td><td>#1</td><td><span class="pill expanded">Expanded</span></td></tr>
+      <tr><td><strong>A02:2025</strong></td><td>Security Misconfiguration</td><td>#5</td><td><span class="pill moved">Up 3 spots</span></td></tr>
+      <tr><td><strong>A03:2025</strong></td><td>Software Supply Chain Failures</td><td>#6 (Vulnerable Components)</td><td><span class="pill expanded">Expanded</span></td></tr>
+      <tr><td><strong>A04:2025</strong></td><td>Cryptographic Failures</td><td>#2</td><td><span class="pill moved">Down 2 spots</span></td></tr>
+      <tr><td><strong>A05:2025</strong></td><td>Injection</td><td>#3</td><td><span class="pill moved">Down 2 spots</span></td></tr>
+      <tr><td><strong>A06:2025</strong></td><td>Insecure Design</td><td>#4</td><td><span class="pill moved">Down 2 spots</span></td></tr>
+      <tr><td><strong>A07:2025</strong></td><td>Authentication Failures</td><td>#7</td><td><span class="pill same">Same rank</span></td></tr>
+      <tr><td><strong>A08:2025</strong></td><td>Software or Data Integrity Failures</td><td>#8</td><td><span class="pill same">Same rank</span></td></tr>
+      <tr><td><strong>A09:2025</strong></td><td>Security Logging &amp; Alerting Failures</td><td>#9 (Monitoring)</td><td><span class="pill expanded">Renamed</span></td></tr>
+      <tr><td><strong>A10:2025</strong></td><td>Mishandling of Exceptional Conditions</td><td>New</td><td><span class="pill new">New in 2025</span></td></tr>
+     </tbody>
+    </table>
+   </div>
+  </section>
+
+  <!-- A01 -->
+  <section id="a01" class="cat-block">
+   <div class="cat-head">
+    <span class="cat-id">A01:2025</span>
+    <span class="pill expanded">Remains #1, includes SSRF</span>
+   </div>
+   <h2>Broken Access Control</h2>
+   <p>Broken Access Control keeps the top spot in the Open Web Application Security Project list. It happens when an application checks whether a user is logged in, or skips that check entirely, without verifying whether that user is allowed to read, modify, or delete the requested record. In 2025, Server-Side Request Forgery (SSRF) sits inside this category as well, because fetching attacker-chosen internal URLs bypasses network access boundaries.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Vulnerable (Node.js / Express)</div>
+     <pre><code>app.get('/api/orders/:id', async (req, res) => {
+  // Missing auth and ownership check
+  const order = await db.orders.findById(req.params.id);
+  res.json(order);
+});</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Fixed (Scoped Ownership Check)</div>
+     <pre><code>app.get('/api/orders/:id', requireAuth, async (req, res) => {
+  const order = await db.orders.findOne({
+    _id: req.params.id,
+    userId: req.user.id
+  });
+  if (!order) return res.status(404).json({ error: 'Not found' });
+  res.json(order);
+});</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Deny access by default on every route except explicitly public pages.</li>
+    <li>Enforce record ownership and role checks on the server for every API request, never in frontend UI code alone.</li>
+    <li>To block SSRF, allowlist external hostnames and reject requests resolving to loopback or private IP ranges such as <code>127.0.0.1</code> and <code>169.254.169.254</code>.</li>
+   </ul>
+   <div class="tool-note">Check SSRF patterns and unvalidated file-read paths directly in the <a href="/">Sanitize Code Scanner</a>.</div>
+  </section>
+
+  <!-- A02 -->
+  <section id="a02" class="cat-block">
+   <div class="cat-head">
+    <span class="cat-id">A02:2025</span>
+    <span class="pill moved">Up from #5 in 2021</span>
+   </div>
+   <h2>Security Misconfiguration</h2>
+   <p>Moving up three places to number two, Security Misconfiguration covers unsafe default settings, open cloud storage permissions, verbose stack traces, missing HTTP security headers, and overly broad CORS rules. Modern apps deploy quickly across containers and APIs, so one forgotten header or wildcard origin can expose user data.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Vulnerable (Wildcard CORS)</div>
+     <pre><code>app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  next();
+});</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Fixed (Strict Origin + CSP)</div>
+     <pre><code>const ALLOWED = new Set(['https://app.example.com']);
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (ALLOWED.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+  }
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; object-src 'none'; frame-ancestors 'none';"
+  );
+  next();
+});</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Remove default accounts, sample routes, and directory listing in production environments.</li>
+    <li>Deploy a hardened Content-Security-Policy (CSP), disable clickjacking with <code>frame-ancestors 'none'</code>, and turn off debug mode.</li>
+    <li>Run automated configuration checks after every server or cloud change.</li>
+   </ul>
+   <div class="tool-note">Build a production Level 3 header locally using the <a href="/">Sanitize CSP Builder</a>.</div>
+  </section>
+
+  <!-- A03 -->
+  <section id="a03" class="cat-block">
+   <div class="cat-head">
+    <span class="cat-id">A03:2025</span>
+    <span class="pill expanded">Expanded from Vulnerable Components</span>
+   </div>
+   <h2>Software Supply Chain Failures</h2>
+   <p>OWASP expanded the older Vulnerable and Outdated Components category into Software Supply Chain Failures. Outdated packages still matter, and now the list explicitly captures compromised third-party libraries, untampered lockfile drift, hijacked CDN scripts, and unverified CI/CD build pipelines.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Vulnerable (Unverified CDN Script)</div>
+     <pre><code>&lt;!-- Loaded with no version pin or hash --&gt;
+&lt;script src="https://cdn.example.com/lib.js"&gt;&lt;/script&gt;</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Fixed (Pinned + SRI Hash)</div>
+     <pre><code>&lt;!-- Replace hash with the real SHA-384 digest --&gt;
+&lt;script src="https://cdn.example.com/lib-2.4.1.min.js"
+  integrity="sha384-..."
+  crossorigin="anonymous"&gt;&lt;/script&gt;</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Commit lockfiles and run reproducible installs in CI (for example, <code>npm ci</code> instead of <code>npm install</code>).</li>
+    <li>Pin third-party GitHub Actions and container base images, and remove unused dependencies.</li>
+    <li>Add Subresource Integrity (SRI) hashes for external scripts and track known CVEs with automated dependency alerts.</li>
+   </ul>
+  </section>
+
+  <!-- A04 -->
+  <section id="a04" class="cat-block">
+   <div class="cat-head">
+    <span class="cat-id">A04:2025</span>
+    <span class="pill moved">Down from #2 in 2021</span>
+   </div>
+   <h2>Cryptographic Failures</h2>
+   <p>Cryptographic Failures expose sensitive information such as passwords, payment fields, API tokens, or session data in transit or at rest. Common mistakes include storing passwords with MD5 or SHA-1, sending credentials over plain HTTP, disabling TLS certificate checks, or hardcoding private keys inside source repositories.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Vulnerable (Weak MD5 Hash)</div>
+     <pre><code>const crypto = require('crypto');
+// Broken for password storage
+const hash = crypto.createHash('md5')
+  .update(password).digest('hex');</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Fixed (Salted Adaptive Hash)</div>
+     <pre><code>const bcrypt = require('bcrypt');
+// Use Argon2id, bcrypt, or scrypt
+const hash = await bcrypt.hash(password, 12);
+// Always keep TLS verification enabled</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Hash passwords with Argon2id, bcrypt, or scrypt rather than MD5 or SHA-1.</li>
+    <li>Encrypt traffic with HTTPS/TLS and keep certificate verification turned on in HTTP clients (never set <code>rejectUnauthorized: false</code> or <code>verify=False</code>).</li>
+    <li>Keep secrets and private keys in environment variables or a dedicated secret manager, not inside Git commits.</li>
+   </ul>
+   <div class="tool-note">The <a href="/">Sanitize Code Scanner</a> flags MD5/SHA-1 hashes, deprecated <code>crypto.createCipher</code>, disabled TLS verification, and hardcoded private keys.</div>
+  </section>
+
+  <!-- A05 -->
+  <section id="a05" class="cat-block">
+   <div class="cat-head">
+    <span class="cat-id">A05:2025</span>
+    <span class="pill moved">Down from #3 in 2021</span>
+   </div>
+   <h2>Injection</h2>
+   <p>Injection occurs when untrusted user input gets treated as executable instructions instead of plain data. SQL Injection (SQLi), Cross-Site Scripting (XSS), OS Command Injection, NoSQL Injection, and Server-Side Template Injection (SSTI) all belong to A05:2025. The right defense always depends on the exact sink where the string lands.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Vulnerable (SQLi + XSS)</div>
+     <pre><code>const q = "SELECT * FROM users WHERE email = '"
+  + req.query.email + "'";
+db.query(q);
+el.innerHTML = req.query.comment;</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Fixed (Bound Params + textContent)</div>
+     <pre><code>db.query(
+  'SELECT * FROM users WHERE email = ?',
+  [req.query.email]
+);
+el.textContent = req.query.comment;</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Use parameterized queries (prepared statements) for SQL instead of string concatenation or manual quote escaping.</li>
+    <li>Use <code>textContent</code> or context-aware escaping for HTML output, and sanitize allowed markup with DOMPurify.</li>
+    <li>Pass shell arguments as an array via <code>execFile</code> or <code>spawn</code> (or <code>shell=False</code> in Python) to bypass the command shell.</li>
+   </ul>
+   <div class="tool-note">Test 12 injection sinks side by side inside the <a href="/">Sanitize Context Playground</a>.</div>
+  </section>
+
+  <!-- A06 -->
+  <section id="a06" class="cat-block">
+   <div class="cat-head">
+    <span class="cat-id">A06:2025</span>
+    <span class="pill moved">Down from #4 in 2021</span>
+   </div>
+   <h2>Insecure Design</h2>
+   <p>Even bug-free code can be vulnerable if the workflow design itself skips security requirements. Examples include letting a browser submit product prices during checkout, skipping rate limits on password-reset endpoints, or using predictable security questions as an account recovery factor.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Vulnerable (Trusts Client Total)</div>
+     <pre><code>// Attacker can modify price to 0.01
+const total = req.body.price * req.body.qty;
+await chargeCard(req.user.id, total);</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Fixed (Server-Calculated Price)</div>
+     <pre><code>const item = await db.products.findById(req.body.productId);
+const qty = Math.max(1, Math.min(20, Number(req.body.qty) || 1));
+const total = item.unitPrice * qty;
+await chargeCard(req.user.id, total);</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Run threat modeling before writing code for authentication, payments, file uploads, and admin workflows.</li>
+    <li>Enforce business rules, quantities, discounts, and rate limits strictly on the server.</li>
+    <li>Write negative test cases that check what happens when a user submits unexpected values out of order.</li>
+   </ul>
+  </section>
+
+  <!-- A07 -->
+  <section id="a07" class="cat-block">
+   <div class="cat-head">
+    <span class="cat-id">A07:2025</span>
+    <span class="pill same">Remains #7</span>
+   </div>
+   <h2>Authentication Failures</h2>
+   <p>Authentication Failures (shortened from Identification and Authentication Failures in 2021) allow attackers to impersonate accounts through credential stuffing, weak password rules, missing multi-factor authentication, exposed session IDs, or improperly verified JSON Web Tokens (JWTs).</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Vulnerable (JWT none + Open Cookie)</div>
+     <pre><code>const payload = jwt.verify(token, secret, {
+  algorithms: ['none', 'HS256']
+});
+res.cookie('sid', sessionId);</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Fixed (Strict Algorithm + Flags)</div>
+     <pre><code>const payload = jwt.verify(token, secret, {
+  algorithms: ['HS256']
+});
+res.cookie('sid', sessionId, {
+  httpOnly: true,
+  secure: true,
+  sameSite: 'lax'
+});</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Require MFA for admin accounts and offer it to all users.</li>
+    <li>Restrict JWT validation to an explicit allowlist of strong algorithms, never <code>none</code>.</li>
+    <li>Issue session cookies with <code>HttpOnly</code>, <code>Secure</code>, and <code>SameSite=Lax</code> or <code>Strict</code>, and regenerate session IDs after login.</li>
+   </ul>
+  </section>
+
+  <!-- A08 -->
+  <section id="a08" class="cat-block">
+   <div class="cat-head">
+    <span class="cat-id">A08:2025</span>
+    <span class="pill same">Remains #8</span>
+   </div>
+   <h2>Software or Data Integrity Failures</h2>
+   <p>A08 covers code and data trusted without verifying their source or structure. Deserializing untrusted binary objects (such as Python <code>pickle</code>, PHP <code>unserialize</code>, or Java <code>ObjectInputStream</code>) lets attackers execute arbitrary code when the object loads. Unsigned software updates fall in this category too.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Vulnerable (Python pickle)</div>
+     <pre><code>import pickle
+# Arbitrary code execution risk
+obj = pickle.loads(request.get_data())</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Fixed (JSON + Validation)</div>
+     <pre><code>import json
+data = json.loads(request.get_data(as_text=True))
+# Validate expected keys and types before use</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Use plain data formats like JSON instead of native binary serializers when accepting input from users or networks.</li>
+    <li>In Python, prefer <code>yaml.safe_load()</code> over <code>yaml.load()</code>.</li>
+    <li>Verify digital signatures on application updates and deployment artifacts before running them.</li>
+   </ul>
+   <div class="tool-note">Scan JS, Python, PHP, and Java snippets for unsafe deserialization rules inside <a href="/">Sanitize</a>.</div>
+  </section>
+
+  <!-- A09 -->
+  <section id="a09" class="cat-block">
+   <div class="cat-head">
+    <span class="cat-id">A09:2025</span>
+    <span class="pill expanded">Renamed to include Alerting</span>
+   </div>
+   <h2>Security Logging &amp; Alerting Failures</h2>
+   <p>The 2025 title replaces Monitoring with Alerting to emphasize acting on anomalies instead of only collecting files no one checks. Without clean logs and real alerts, credential-stuffing spikes, privilege changes, and repeated 403/404 bursts go unnoticed for weeks. Unsanitized input in logs also enables log forging via CRLF newlines.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Vulnerable (Log Forging)</div>
+     <pre><code>// CR/LF characters inject fake log lines
+logger.info('Failed login for: ' + req.body.username);</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Fixed (Sanitized Structured Log)</div>
+     <pre><code>const safeUser = String(req.body.username || '')
+  .replace(/[\r\n]/g, '\\n');
+logger.warn({
+  event: 'auth_failed',
+  user: safeUser,
+  ip: req.ip
+});</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Log failed logins, access-control denials, password resets, and high-value transactions in a structured format (such as JSON).</li>
+    <li>Never write passwords, raw session tokens, or API keys into log files.</li>
+    <li>Strip or escape <code>\r</code> and <code>\n</code> in logged strings and configure alerting thresholds for unusual activity bursts.</li>
+   </ul>
+  </section>
+
+  <!-- A10 -->
+  <section id="a10" class="cat-block">
+   <div class="cat-head">
+    <span class="cat-id">A10:2025</span>
+    <span class="pill new">New category in 2025</span>
+   </div>
+   <h2>Mishandling of Exceptional Conditions</h2>
+   <p>A10:2025 is the brand-new entry in the Open Web Application Security Project OWASP Top 10 list. Applications become vulnerable when developers swallow exceptions silently, expose internal stack traces to users, leave partial transactions corrupted, or "fail open" by granting access whenever an authorization check throws an error.</p>
+   <div class="code-grid">
+    <div class="code-box bad">
+     <div class="code-label">Vulnerable (Fail-Open Catch)</div>
+     <pre><code>let allowed = false;
+try {
+  allowed = checkPermission(req.user, req.params.id);
+} catch (err) {
+  allowed = true; // Grants access on failure
+}</code></pre>
+    </div>
+    <div class="code-box good">
+     <div class="code-label">Fixed (Fail-Closed Error Handling)</div>
+     <pre><code>let allowed = false;
+try {
+  allowed = checkPermission(req.user, req.params.id);
+} catch (err) {
+  logger.error({ event: 'authz_error', message: err.message });
+  return res.status(500).json({ error: 'Request failed' });
+}
+if (!allowed) return res.status(403).json({ error: 'Forbidden' });</code></pre>
+    </div>
+   </div>
+   <ul>
+    <li>Always fail closed: when an auth, payment, or validation step throws an error, deny the action and roll back state.</li>
+    <li>Return clean, generic error messages to the browser while recording diagnostic details strictly in server logs.</li>
+    <li>Handle edge cases such as null inputs, timeouts, exhausted quotas, and malformed JSON explicitly.</li>
+   </ul>
+  </section>
+
+  <section id="faq" class="faq">
+   <h2>Frequently Asked Questions</h2>
+   <details>
+    <summary>What is the current OWASP Top 10 version in 2026?</summary>
+    <p>OWASP Top 10:2025 is the current version. It was released in November 2025 and finalized in January 2026, replacing the older OWASP Top 10:2021 list.</p>
+   </details>
+   <details>
+    <summary>What changed most in the Open Web Application Security Project OWASP Top 10:2025?</summary>
+    <p>Three major updates stand out: Security Misconfiguration jumped from #5 to #2, SSRF merged into A01 Broken Access Control while Vulnerable Components expanded into A03 Software Supply Chain Failures, and A10 Mishandling of Exceptional Conditions was added as a new category.</p>
+   </details>
+   <details>
+    <summary>How can I scan my code for OWASP Top 10 issues safely?</summary>
+    <p>You can paste code snippets or upload local files into the free Sanitize scanner on this website. All heuristic scanning runs locally inside your browser using JavaScript Web Workers, so proprietary code is never sent to any server.</p>
+   </details>
+   <details>
+    <summary>Are OWASP Top 10 and OWASP ten the same standard?</summary>
+    <p>Yes. People often shorten "Open Web Application Security Project Top 10" to OWASP Top 10, OWASP top10, or OWASP ten. All refer to the same ten-category web security awareness document.</p>
+   </details>
+  </section>
+
+  <div class="cta-box">
+   <h2>Scan your code for OWASP risks locally</h2>
+   <p>Test your JavaScript, Python, PHP, or Java snippets for XSS, SQLi, command injection, unsafe deserialization, weak hashes, and hardcoded secrets without uploading anything.</p>
+   <a href="/" class="cta-btn">Open Sanitize Code Scanner &rarr;</a>
+  </div>
+ </article>
+
+ <footer>
+  &copy; 2026 Sanitize Secure Code Scanner. &middot;
+  <a href="/">Code Scanner</a> &middot;
+  <a href="/blog.html">Security Blog</a> &middot;
+  <a href="/privacy.html">Privacy Policy</a>
+ </footer>
+</div>
+
+</body>
+</html>
